@@ -1,4 +1,4 @@
-const CustomApiError = require('../errors/custom-api-error');
+const { UnauthenticatedError } = require('../errors');
 const jwt = require('jsonwebtoken');
 
 const authenticationMiddleware = (req, res, next) => {
@@ -6,7 +6,7 @@ const authenticationMiddleware = (req, res, next) => {
   console.log(authHeader);
 
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    throw new CustomApiError('Unauthorized', 401);
+    throw new UnauthenticatedError('Unauthorized');
   }
 
   try {
@@ -19,7 +19,7 @@ const authenticationMiddleware = (req, res, next) => {
     req.user = { id, username };
     next();
   } catch (error) {
-    throw new CustomApiError(error.message, 401);
+    throw new UnauthenticatedError(error.message);
   }
 };
 
